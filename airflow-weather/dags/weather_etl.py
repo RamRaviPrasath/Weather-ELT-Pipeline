@@ -62,17 +62,21 @@ with DAG(
             COPY INTO weather.raw.weather_raw(payload, fila_name)
             FROM (
                 SELECT $1,METADATA$FILENAME
-                FROM @weather.raw.S3_STAGE/raw/{ds}/
+                FROM @weather.raw.S3_STAGE/{ds}/
             )
             FILE_FORMAT = (TYPE = JSON)
         """
+        print(f'sql query: {query}')
         hook = SnowflakeHook(
              snowflake_conn_id = 'weather_snowflake'
         )
         with hook.get_conn().cursor() as cursor:
-             cursor.execute(query)
-             result = cursor.fetchall()
-             for row in result:
-                  print(f"File loaded: {row[0]} | Status: {row[1]} | Rows parsed: {row[2]}")
+            try:
+                cursor.execute(query)
+                result = cursor.fetchall()
+                for row in result:
+                    print(f'Result: {row}')
+            finally:
+                cursor.close()
 
     extract_to_s3() >> load_to_snowflake()
