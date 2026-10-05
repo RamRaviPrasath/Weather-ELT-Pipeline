@@ -1,0 +1,9 @@
+FROM apache/airflow:3.3.2
+
+# Cosmos itself goes in the Airflow environment
+RUN pip install --no-cache-dir astronomer-cosmos apache-airflow-providers-snowflake
+
+# dbt-core + dbt-snowflake go in an isolated virtualenv to avoid dependency
+# conflicts with Airflow's own package versions
+RUN python -m venv /opt/airflow/dbt_venv && \
+    /opt/airflow/dbt_venv/bin/pip install --no-cache-dir dbt-snowflake
