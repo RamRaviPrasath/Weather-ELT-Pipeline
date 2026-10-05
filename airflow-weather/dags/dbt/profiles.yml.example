@@ -1,0 +1,13 @@
+my_dbt_project:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <orgname-accountname>
+      user: <username>
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: ACCOUNTADMIN
+      warehouse: DBT_WH
+      database: DBT_DB
+      schema: DEV
+      threads: 4

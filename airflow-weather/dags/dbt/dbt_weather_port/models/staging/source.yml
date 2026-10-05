@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: dbt_weather_raw                              # Logical name used in dbt Jinja macros
+    database: weather                        # Physical database name in your warehouse
+    schema: raw                            # Physical schema name in your warehouse
+    description: "Raw data synced from Stripe payment gateway"
+    tables:
+      - name: weather_raw

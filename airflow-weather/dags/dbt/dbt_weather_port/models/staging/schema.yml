@@ -1,0 +1,13 @@
+version: 2
+models:
+  - name: stg_weather
+    columns:
+      - name: city
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Erode', 'Chennai', 'Coimbatore', 'Madurai']
+      - name: weather_date
+        tests: [not_null]
+      - name: temp_max_c
+        tests: [not_null]
