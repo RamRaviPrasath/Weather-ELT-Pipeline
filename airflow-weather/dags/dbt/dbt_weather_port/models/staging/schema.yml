@@ -1,6 +1,6 @@
 version: 2
 models:
-  - name: stg_weather
+  - name: weather_stage
     columns:
       - name: city
         tests:
